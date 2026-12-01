@@ -34,10 +34,12 @@ mask() {
 exec 3>&1
 exec >>"$HOME/lec07_run_raw.txt" 2>&1
 say() { echo "$*" >&3; echo "$*"; }
-step() { echo; echo "===== $(date '+%F %T') $* ====="; echo "・$*" >&3; }
+step() { echo; echo "===== $(date '+%F %T') $* ====="; }
+phase() { echo "[$1/3] $2" >&3; }
 die() { say "!! $*"; say "!! 詳しい出力は ~/lec07_run_raw.txt にあります。"; exit 1; }
 log() { mask | tee -a "$LOG_DIR/$1"; }
 
+phase 1 "準備とログイン（2〜3 分）"
 step "0. 第7回の教材を取り込む（lec07 ブランチ）"
 git switch lec07 2>/dev/null || true
 if [ ! -d simplechat ]; then
@@ -126,6 +128,7 @@ aws bedrock-runtime converse --model-id us.amazon.nova-lite-v1:0 \
   --messages '[{"role":"user","content":[{"text":"Hello"}]}]' \
   --query 'output.message.content[0].text' --output text 2>&1 | log 03_bedrock.txt
 
+phase 2 "デプロイ（5〜8 分）"
 step "4. state の保存先を作り、画面をビルドする"
 ./simplechat/scripts/setup-state-bucket.sh 2>&1 | log 04_state.txt
 ( cd simplechat/frontend && npm ci --no-audit --no-fund && npm run build ) 2>&1 | tail -15 | log 04_build.txt
@@ -144,7 +147,6 @@ terraform plan -input=false -out=day7.tfplan 2>&1 | tail -3 | log 05_plan_tail.t
 terraform show -no-color day7.tfplan | log 05_plan_show.txt >/dev/null
 PLAN_LINE="$(terraform show -no-color day7.tfplan | grep -E '^Plan:')"
 echo "$PLAN_LINE" | log 05_plan_line.txt
-say "  $PLAN_LINE"
 awk '/# aws_lambda_function.chat will be created/{f=1} f{print} f&&/^    }$/{exit}' "$LOG_DIR/05_plan_show.txt" > "$LOG_DIR/05_plan_lambda.txt"
 grep -n -A12 'aws_iam_role_policy.chat_lambda_bedrock will be created' "$LOG_DIR/05_plan_show.txt" > "$LOG_DIR/05_plan_bedrock_policy.txt" || true
 DESTROY="$(terraform show -json day7.tfplan | python3 -c "import json,sys;d=json.load(sys.stdin);print(sum(1 for r in d.get('resource_changes',[]) if set(r['change']['actions'])-{'create','no-op','read'}))")"
@@ -155,9 +157,7 @@ esac
 [ "$DESTROY" = "0" ] || die "作成以外の変更があるので止めます。"
 
 step "6. apply して公開 URL を得る"
-say "  （3〜5 分かかります）"
 terraform apply -input=false day7.tfplan 2>&1 | tail -3 | log 06_apply.txt
-say "  $(grep -E 'Apply complete' "$LOG_DIR/06_apply.txt")"
 terraform output 2>&1 | log 06_output.txt
 CF_URL="$(terraform output -raw cloudfront_url)"
 API="$(terraform output -raw chat_api_endpoint)"
@@ -183,6 +183,7 @@ aws logs tail "/aws/lambda/$FN" --since 30m \
   --filter-pattern '?"Using model" ?"Bedrock response" ?REPORT ?Switching ?Error' 2>&1 | log 08_lambda_log.txt
 terraform state list | log 08_state_list.txt
 
+phase 3 "実装（モデルの切り替えと戻し）と記録（3〜4 分）"
 step "9. 実装：モデルを Nova Lite → Nova Micro に変え、同じ質問で比べる"
 invoke() {  # $1=ラベル
   aws lambda invoke --function-name "$FN" --cli-binary-format raw-in-base64-out \
