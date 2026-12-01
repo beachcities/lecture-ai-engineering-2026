@@ -30,19 +30,21 @@ mask() {
     -e 's/us-east-1_[A-Za-z0-9]+/<USER_POOL_ID>/g' \
     -e 's/"[a-z0-9]{26}"/"<CLIENT_ID>"/g'
 }
-step() { echo; echo "===== $(date '+%F %T') $* ====="; }
+# 画面には進み具合と、人の操作が要るところだけを出す。詳しい出力は ~/lec07_run_raw.txt（伏せる前。commit しない）
+exec 3>&1
+exec >>"$HOME/lec07_run_raw.txt" 2>&1
+say() { echo "$*" >&3; echo "$*"; }
+step() { echo; echo "===== $(date '+%F %T') $* ====="; echo "・$*" >&3; }
+die() { say "!! $*"; say "!! 詳しい出力は ~/lec07_run_raw.txt にあります。"; exit 1; }
 log() { mask | tee -a "$LOG_DIR/$1"; }
-
-# 伏せる前の全出力は、リポジトリの外（ホーム）に残す。commit しない
-exec > >(tee -a "$HOME/lec07_run_raw.txt") 2>&1
 
 step "0. 第7回の教材を取り込む（lec07 ブランチ）"
 git switch lec07 2>/dev/null || true
 if [ ! -d simplechat ]; then
   git fetch https://github.com/matsuolab/lecture-ai-engineering-2026.git main
-  git -c user.name="$(git config user.name || echo lec07)" -c user.email="$(git config user.email || echo lec07@users.noreply.github.com)" merge --no-edit FETCH_HEAD || { echo "取り込みで衝突しました。ここで止めます。"; exit 1; }
+  git -c user.name="$(git config user.name || echo lec07)" -c user.email="$(git config user.email || echo lec07@users.noreply.github.com)" merge --no-edit FETCH_HEAD || die "取り込みで衝突しました。ここで止めます。"
 fi
-ls simplechat >/dev/null || exit 1
+ls simplechat >/dev/null || die "simplechat がありません。"
 
 step "1. 道具をそろえる（Terraform 1.17.2・AWS CLI v2。Rebuild Container の代わり）"
 mkdir -p "$HOME/.local/bin"
@@ -74,10 +76,9 @@ sso_registration_scopes = sso:account:access
 EOF
 fi
 if ! aws sts get-caller-identity >/dev/null 2>&1; then
-  echo
-  echo ">>> 下に表示される URL をブラウザで開き、コードを確かめて「許可」を押してください。"
-  echo ">>> 許可すると、この続きが自動で進みます。"
-  env -u AWS_PROFILE aws sso login --sso-session aie-sso --use-device-code || { echo "ログインできませんでした。"; exit 1; }
+  say ""
+  say ">>> 下に出る URL をブラウザで開き、コードを確かめて「許可」を押してください。許可すると自動で進みます。"
+  env -u AWS_PROFILE aws sso login --sso-session aie-sso --use-device-code >&3 2>&3 || die "ログインできませんでした。"
   TOKEN="$(python3 - <<'PY'
 import glob, json, os
 best = None
@@ -94,7 +95,7 @@ PY
 )"
   ACCT="$(env -u AWS_PROFILE aws sso list-accounts --access-token "$TOKEN" --region ap-northeast-1 --query 'accountList[0].accountId' --output text --no-cli-pager)"
   ROLE="$(env -u AWS_PROFILE aws sso list-account-roles --access-token "$TOKEN" --account-id "$ACCT" --region ap-northeast-1 --query 'roleList[0].roleName' --output text --no-cli-pager)"
-  [ -n "$ACCT" ] && [ "$ACCT" != "None" ] || { echo "アカウントを取得できませんでした。"; exit 1; }
+  [ -n "$ACCT" ] && [ "$ACCT" != "None" ] || die "アカウントを取得できませんでした。"
   if ! grep -q "^\[profile lecture-practical-ai-engineering\]" "$HOME/.aws/config"; then
     cat >> "$HOME/.aws/config" <<EOF
 
@@ -107,16 +108,16 @@ output = json
 EOF
   fi
 fi
-ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)" || { echo "実行先を確かめられません。"; exit 1; }
+ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)" || die "実行先を確かめられません。"
 CALLER_ARN="$(aws sts get-caller-identity --query Arn --output text)"
 case "$CALLER_ARN" in
   *AWSReservedSSO_Student_*) echo "ロール：AWSReservedSSO_Student_（確認済み）" | log 02_login.txt ;;
-  *) echo "想定外のロールです。ここで止めます。" | log 02_login.txt; exit 1 ;;
+  *) die "想定外のロールです。ここで止めます。" ;;
 esac
 EMAIL="${CALLER_ARN##*/}"
 case "$EMAIL" in
   *@*) ;;
-  *) read -r -p "ログインに使うメールアドレスを入力してください: " EMAIL ;;
+  *) printf "ログインに使うメールアドレスを入力してください: " >&3; read -r EMAIL ;;
 esac
 echo "アカウント ID：$ACCOUNT_ID（ログには伏せて残す）" | log 02_login.txt
 
@@ -128,7 +129,7 @@ aws bedrock-runtime converse --model-id us.amazon.nova-lite-v1:0 \
 step "4. state の保存先を作り、画面をビルドする"
 ./simplechat/scripts/setup-state-bucket.sh 2>&1 | log 04_state.txt
 ( cd simplechat/frontend && npm ci --no-audit --no-fund && npm run build ) 2>&1 | tail -15 | log 04_build.txt
-ls simplechat/frontend/build/index.html || { echo "ビルドできていません。"; exit 1; }
+ls simplechat/frontend/build/index.html || die "ビルドできていません。"
 
 step "5. 設定値を書き、plan を作る"
 cd "$TF_DIR"
@@ -143,17 +144,20 @@ terraform plan -input=false -out=day7.tfplan 2>&1 | tail -3 | log 05_plan_tail.t
 terraform show -no-color day7.tfplan | log 05_plan_show.txt >/dev/null
 PLAN_LINE="$(terraform show -no-color day7.tfplan | grep -E '^Plan:')"
 echo "$PLAN_LINE" | log 05_plan_line.txt
+say "  $PLAN_LINE"
 awk '/# aws_lambda_function.chat will be created/{f=1} f{print} f&&/^    }$/{exit}' "$LOG_DIR/05_plan_show.txt" > "$LOG_DIR/05_plan_lambda.txt"
 grep -n -A12 'aws_iam_role_policy.chat_lambda_bedrock will be created' "$LOG_DIR/05_plan_show.txt" > "$LOG_DIR/05_plan_bedrock_policy.txt" || true
 DESTROY="$(terraform show -json day7.tfplan | python3 -c "import json,sys;d=json.load(sys.stdin);print(sum(1 for r in d.get('resource_changes',[]) if set(r['change']['actions'])-{'create','no-op','read'}))")"
 case "$PLAN_LINE" in
   "Plan: 36 to add, 0 to change, 0 to destroy.") ;;
-  *) echo "plan が想定（36 to add, 0 to change, 0 to destroy）と違うので、apply せずに止めます。" | log 05_plan_line.txt; exit 1 ;;
+  *) die "plan が想定（36 to add, 0 to change, 0 to destroy）と違うので、apply せずに止めます：$PLAN_LINE" ;;
 esac
-[ "$DESTROY" = "0" ] || { echo "作成以外の変更があるので止めます。"; exit 1; }
+[ "$DESTROY" = "0" ] || die "作成以外の変更があるので止めます。"
 
 step "6. apply して公開 URL を得る"
+say "  （3〜5 分かかります）"
 terraform apply -input=false day7.tfplan 2>&1 | tail -3 | log 06_apply.txt
+say "  $(grep -E 'Apply complete' "$LOG_DIR/06_apply.txt")"
 terraform output 2>&1 | log 06_output.txt
 CF_URL="$(terraform output -raw cloudfront_url)"
 API="$(terraform output -raw chat_api_endpoint)"
@@ -164,7 +168,7 @@ curl -s -i -X POST "$API" -H 'Content-Type: application/json' \
   -d '{"message":"hello","conversationHistory":[]}' | head -1 | log 07_curl_401.txt
 
 step "8. 画面で動作を確かめる（人の操作 2）"
-cat <<EOF
+cat >&3 <<EOF
 
 >>> 次の URL をブラウザで開いてください（この URL は記録に残しません）：
     $CF_URL
@@ -192,7 +196,7 @@ terraform plan -input=false -out=day7.tfplan 2>&1 | tail -3 | log 09_plan_change
 terraform show -no-color day7.tfplan | log 09_plan_change_show.txt >/dev/null
 CHG="$(terraform show -json day7.tfplan | python3 -c "import json,sys;d=json.load(sys.stdin);print(';'.join(r['address']+':'+'/'.join(r['change']['actions']) for r in d.get('resource_changes',[]) if r['change']['actions']!=['no-op']))")"
 echo "変わるリソース：$CHG" | log 09_plan_change_show_summary.txt
-[ "$CHG" = "aws_lambda_function.chat:update" ] || { echo "想定（aws_lambda_function.chat の update だけ）と違うので止めます。"; exit 1; }
+[ "$CHG" = "aws_lambda_function.chat:update" ] || die "想定（aws_lambda_function.chat の update だけ）と違うので止めます。"
 terraform apply -input=false day7.tfplan 2>&1 | tail -2 | log 09_apply_change.txt
 sleep 5
 invoke "[変更後 nova-micro]"
@@ -211,9 +215,9 @@ terraform plan -input=false -detailed-exitcode >/dev/null 2>&1; echo "戻した�
 step "11. 記録を commit・push する"
 cd "$REPO_ROOT"
 if grep -rEl "[0-9]{12}|@[A-Za-z0-9-]+\.[A-Za-z]{2,}|cloudfront\.net" "$LOG_DIR" --include='*.txt' ; then
-  echo "伏せ字漏れの疑いがあるファイルがあります（上の一覧）。commit せずに止めます。"; exit 1
+  die "伏せ字漏れの疑いがあるファイルがあります（~/lec07_run_raw.txt の直前の一覧）。commit せずに止めます。"
 fi
 git add lectures/07/logs/*.txt
 git commit -m "第7回 演習・宿題（基礎・実装）のログ" && git push -u origin lec07
-echo
-echo "完了しました。Claude に「終わりました」と伝えてください。"
+say ""
+say "完了しました。Claude に「終わりました」と伝えてください。"
