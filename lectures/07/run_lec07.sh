@@ -11,6 +11,7 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 cd "$REPO_ROOT"
 LOG_DIR="$REPO_ROOT/lectures/07/logs"
 mkdir -p "$LOG_DIR"
+rm -f "$LOG_DIR"/*.txt   # やり直したときに、前回の記録を重ねないため
 export AWS_PROFILE=lecture-practical-ai-engineering
 export AWS_REGION=us-east-1
 export PATH="$HOME/.local/bin:$PATH"
@@ -76,7 +77,7 @@ if ! aws sts get-caller-identity >/dev/null 2>&1; then
   echo
   echo ">>> 下に表示される URL をブラウザで開き、コードを確かめて「許可」を押してください。"
   echo ">>> 許可すると、この続きが自動で進みます。"
-  aws sso login --sso-session aie-sso --use-device-code || { echo "ログインできませんでした。"; exit 1; }
+  env -u AWS_PROFILE aws sso login --sso-session aie-sso --use-device-code || { echo "ログインできませんでした。"; exit 1; }
   TOKEN="$(python3 - <<'PY'
 import glob, json, os
 best = None
@@ -91,8 +92,9 @@ for f in glob.glob(os.path.expanduser("~/.aws/sso/cache/*.json")):
 print(best[1] if best else "")
 PY
 )"
-  ACCT="$(aws sso list-accounts --access-token "$TOKEN" --region ap-northeast-1 --query 'accountList[0].accountId' --output text --no-cli-pager)"
-  ROLE="$(aws sso list-account-roles --access-token "$TOKEN" --account-id "$ACCT" --region ap-northeast-1 --query 'roleList[0].roleName' --output text --no-cli-pager)"
+  ACCT="$(env -u AWS_PROFILE aws sso list-accounts --access-token "$TOKEN" --region ap-northeast-1 --query 'accountList[0].accountId' --output text --no-cli-pager)"
+  ROLE="$(env -u AWS_PROFILE aws sso list-account-roles --access-token "$TOKEN" --account-id "$ACCT" --region ap-northeast-1 --query 'roleList[0].roleName' --output text --no-cli-pager)"
+  [ -n "$ACCT" ] && [ "$ACCT" != "None" ] || { echo "アカウントを取得できませんでした。"; exit 1; }
   if ! grep -q "^\[profile lecture-practical-ai-engineering\]" "$HOME/.aws/config"; then
     cat >> "$HOME/.aws/config" <<EOF
 
