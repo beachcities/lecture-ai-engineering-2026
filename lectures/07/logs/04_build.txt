@@ -1,0 +1,15 @@
+added 204 packages in 12s
+
+> bedrock-chatbot-frontend@0.2.0 build
+> vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 1458 modules transformed.
+rendering chunks...
+computing gzip size...
+build/index.html                   0.84 kB │ gzip:   0.56 kB
+build/assets/index-CcxwEGk7.css  316.04 kB │ gzip:  31.11 kB
+build/assets/index-Y9S7VBKr.js   784.12 kB │ gzip: 219.42 kB
+
+✓ built in 921ms

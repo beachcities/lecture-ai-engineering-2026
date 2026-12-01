@@ -1,0 +1,3 @@
+user_pool_client_id = "<CLIENT_ID>"
+user_pool_id = "<USER_POOL_ID>"
+website_bucket_name = "simplechat-web-5b6925803aab716b18dcf94ff0"

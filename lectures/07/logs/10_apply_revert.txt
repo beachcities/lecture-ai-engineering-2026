@@ -1,0 +1,4 @@
+user_pool_id = "<USER_POOL_ID>"
+website_bucket_name = "simplechat-web-5b6925803aab716b18dcf94ff0"
+戻しにかかった時間：35 秒
+戻した後の plan の終了コード（0 なら差分なし）：0

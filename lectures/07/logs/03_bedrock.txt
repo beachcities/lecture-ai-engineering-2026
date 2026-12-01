@@ -1,0 +1,2 @@
+
+aws: [ERROR]: An error occurred (ThrottlingException) when calling the Converse operation (reached max retries: 2): Too many tokens per day, please wait before trying again.
