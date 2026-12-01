@@ -1,0 +1,2 @@
+ロール：AWSReservedSSO_Student_（確認済み）
+アカウント ID：<ACCOUNT_ID>（ログには伏せて残す）

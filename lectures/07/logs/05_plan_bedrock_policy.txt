@@ -1,0 +1,13 @@
+605:  # aws_iam_role_policy.chat_lambda_bedrock will be created
+606-  + resource "aws_iam_role_policy" "chat_lambda_bedrock" {
+607-      + id          = (known after apply)
+608-      + name        = "bedrock-invoke"
+609-      + name_prefix = (known after apply)
+610-      + policy      = jsonencode(
+611-            {
+612-              + Statement = [
+613-                  + {
+614-                      + Action   = [
+615-                          + "bedrock:InvokeModelWithResponseStream",
+616-                          + "bedrock:InvokeModel",
+617-                        ]
