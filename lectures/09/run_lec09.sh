@@ -17,12 +17,9 @@ if [ ! -d "$OPEN_QURI_DIR" ]; then
 fi
 (cd "$OPEN_QURI_DIR" && uv sync --frozen --package quri-demo-api) >>"$SETUP" 2>&1 || stop "open-quri の依存を入れられません"
 if [ ! -f "$DATA/index.sqlite" ]; then
-  mkdir -p /tmp/lec09_index
-  uvx gdown==7.0.0 --folder "https://drive.google.com/drive/folders/1kOOZ3clEJuBNbzxcH8nkg7p2XpcSaYO" -O /tmp/lec09_index/ >>"$SETUP" 2>&1
-  ZIP=$(find /tmp/lec09_index "$OPEN_QURI_DIR/apps/demo-api" . -name 'aie-index-gemini.zip' -not -path '*/.venv/*' 2>/dev/null | head -1)
-  [ -n "$ZIP" ] || stop "教材のインデックス（aie-index-gemini.zip）を自動で取れません"
-  python3 -c "import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" "$ZIP" "$OPEN_QURI_DIR/apps/demo-api" >>"$SETUP" 2>&1
-  [ -f "$DATA/index.sqlite" ] || stop "インデックスを展開できません"
+  echo "  第1〜8回の problem.md から教材の索引を作ります（5〜10分の見込み。途中で止まっても続きから）"
+  (cd "$OPEN_QURI_DIR/apps/demo-api" && LLM_PROVIDER=gemini ANSWER_AGENT_MODEL_NAME=gemini-3.5-flash-lite \
+    uv run --no-sync python "$OLDPWD/lectures/09/build_index_lec09.py") || stop "教材の索引を作れません"
 fi
 
 echo "[2/3] 質問を送ります（20問で10〜20分の見込み）"
