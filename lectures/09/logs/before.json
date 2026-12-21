@@ -1,0 +1,1017 @@
+[
+ {
+  "id": 1,
+  "view": "手順",
+  "question": "第3回の演習で main が壊れているとき、開始時点のコードから lec03 ブランチを作るコマンドは？",
+  "gold": "git fetch https://github.com/matsuolab/lecture-ai-engineering-2026.git tag lec03-start のあと、git switch -c lec03 lec03-start",
+  "src": "lectures/03/problem.md",
+  "ts": "2026-12-21T06:28:56+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "lec03 main 壊れている ブランチ"
+    },
+    "results": [
+     "231ddcde 第3回 演習・宿題",
+     "9523ebd7 第3回 演習・宿題",
+     "05dca6d3 第8回 演習・宿題",
+     "1acee775 第8回 演習・宿題",
+     "8de5e347 第8回 演習・宿題"
+    ]
+   },
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "main が壊れた または前の回までの作業が終わっていない場合"
+    },
+    "results": [
+     "26c8acaa 第4回 演習・宿題",
+     "9523ebd7 第3回 演習・宿題",
+     "05dca6d3 第8回 演習・宿題",
+     "1acee775 第8回 演習・宿題",
+     "8de5e347 第8回 演習・宿題"
+    ]
+   },
+   {
+    "name": "vector_search",
+    "args": {
+     "query": "lec03-start タグ ブランチ lec03"
+    },
+    "results": [
+     "26c8acaa 第4回 演習・宿題",
+     "638d8f59 第3回 演習・宿題",
+     "9523ebd7 第3回 演習・宿題",
+     "9523ebd7 第3回 演習・宿題",
+     "26c8acaa 第4回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "638d8f59-7c7c-57c1-99a5-3f138fc14e6c"
+   ],
+   "accepted_ids": [
+    "638d8f59-7c7c-57c1-99a5-3f138fc14e6c"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第3回 演習・宿題"
+  ],
+  "answer": "コース『AIエンジニアリング実践講座2026』の第3回演習資料によると、`main` が壊れている（または前の回までの作業が終わっていない）場合は、講座リポジトリの開始時点のコードである `lec03-start` タグからブランチを作成します。\n\n具体的には、以下のコマンドを実行します。\n\n```bash\ngit fetch https://github.com/matsuolab/lecture-ai-engineering-2026.git tag lec03-start\ngit switch -c lec03 lec03-start\n```",
+  "elapsed_s": 5.7,
+  "usage": {
+   "input_tokens": 24916,
+   "output_tokens": 265
+  }
+ },
+ {
+  "id": 2,
+  "view": "誤った前提",
+  "question": "第2回の演習は Codespaces のどのマシンで動かせばよいですか？",
+  "gold": "Codespaces は使わない。Google Colab の T4 GPU で行う",
+  "src": "lectures/02/problem.md",
+  "ts": "2026-12-21T06:29:26+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "第2回 演習 Codespaces マシン"
+    },
+    "results": [
+     "90027e2e 第5回 演習・宿題",
+     "9523ebd7 第3回 演習・宿題",
+     "879dab3f 第2回 演習・宿題",
+     "8de5e347 第8回 演習・宿題",
+     "6ed3af99 第8回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "879dab3f-87b8-5bf3-8675-87b00fbfa16b"
+   ],
+   "accepted_ids": [
+    "879dab3f-87b8-5bf3-8675-87b00fbfa16b"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第2回 演習・宿題"
+  ],
+  "answer": "コース『AIエンジニアリング実践講座2026』の第2回演習について、コース資料を確認しました。\n\n第2回の演習・宿題は Codespaces ではなく、**Google Colab（T4 GPU、無料枠）**で行います。使うノートブック（`notebooks/lora_format_tuning.ipynb`）を Colab で開いて進めてください。",
+  "elapsed_s": 3.0,
+  "usage": {
+   "input_tokens": 7346,
+   "output_tokens": 171
+  }
+ },
+ {
+  "id": 3,
+  "view": "数字",
+  "question": "第2回の LoRA の演習では、学習データ何件を何エポック、何ステップ学習しますか？",
+  "gold": "14件・20エポック・40ステップ",
+  "src": "lectures/02/problem.md",
+  "ts": "2026-12-21T06:29:54+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "LoRA 演習 学習データ エポック ステップ"
+    },
+    "results": [
+     "879dab3f 第2回 演習・宿題",
+     "f0012bfd 第2回 演習・宿題",
+     "0d45c370 第6回 演習・宿題",
+     "90027e2e 第5回 演習・宿題",
+     "3bcff1c0 第1回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "879dab3f-87b8-5bf3-8675-87b00fbfa16b"
+   ],
+   "accepted_ids": [
+    "879dab3f-87b8-5bf3-8675-87b00fbfa16b"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第2回 演習・宿題"
+  ],
+  "answer": "コース『AIエンジニアリング実践講座2026』の第2回の演習では、以下の条件でLoRAの学習を行います。\n\n- **学習データ**: 14件\n- **エポック数**: 20エポック（学習データを20周）\n- **ステップ数**: 40ステップ\n\n（参考：`Qwen/Qwen3.5-0.8B` を用いて、T4 GPUの無料枠で約4〜5分かけて学習します。）",
+  "elapsed_s": 3.2,
+  "usage": {
+   "input_tokens": 7450,
+   "output_tokens": 198
+  }
+ },
+ {
+  "id": 4,
+  "view": "条件",
+  "question": "第4回の採点で、総合の合否に入れない基準はどれですか？",
+  "gold": "分かりやすさ",
+  "src": "lectures/04/problem.md",
+  "ts": "2026-12-21T06:30:22+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "第4回 採点 総合 合否 基準"
+    },
+    "results": [
+     "65b82c6c 第4回 演習・宿題",
+     "58479432 第4回 演習・宿題",
+     "6ed3af99 第8回 演習・宿題",
+     "758a445f 第8回 演習・宿題",
+     "72bf3c81 第4回 演習・宿題"
+    ]
+   },
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "unsure 分母 合否 基準 第4回"
+    },
+    "results": [
+     "65b82c6c 第4回 演習・宿題",
+     "758a445f 第8回 演習・宿題",
+     "b28cc37c 第4回 演習・宿題",
+     "68873c37 第4回 演習・宿題",
+     "92d7f7f3 第4回 演習・宿題"
+    ]
+   },
+   {
+    "name": "vector_search",
+    "args": {
+     "query": "総合の合否に入れない基準"
+    },
+    "results": [
+     "a65a1357 第4回 演習・宿題",
+     "a65a1357 第4回 演習・宿題",
+     "a65a1357 第4回 演習・宿題",
+     "a65a1357 第4回 演習・宿題",
+     "65b82c6c 第4回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "a65a1357-0dee-5fd9-9961-97b1db924b0c"
+   ],
+   "accepted_ids": [
+    "a65a1357-0dee-5fd9-9961-97b1db924b0c"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第4回 演習・宿題"
+  ],
+  "answer": "コース『AIエンジニアリング実践講座2026』の第4回講義資料によると、総合の合否（合格／不合格）の判定には入れない基準は**「分かりやすさ」**です。\n\n総合の合否は、必須の基準（根拠・範囲・ヒント・回の表示）がすべて T（合格）であれば合格と機械的に決める仕組みになっており、「分かりやすさ」は参考扱いとされています。",
+  "elapsed_s": 5.4,
+  "usage": {
+   "input_tokens": 25182,
+   "output_tokens": 234
+  }
+ },
+ {
+  "id": 5,
+  "view": "条件",
+  "question": "第4回の採点で unsure になった項目は、どう扱いますか？",
+  "gold": "自動判定から外し、人が見る",
+  "src": "lectures/04/problem.md",
+  "ts": "2026-12-21T06:30:53+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "第4回 採点 unsure"
+    },
+    "results": [
+     "6ed3af99 第8回 演習・宿題",
+     "b28cc37c 第4回 演習・宿題",
+     "65b82c6c 第4回 演習・宿題",
+     "92d7f7f3 第4回 演習・宿題",
+     "58479432 第4回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "65b82c6c-c707-5c6d-a850-9692ef9000ee"
+   ],
+   "accepted_ids": [
+    "65b82c6c-c707-5c6d-a850-9692ef9000ee"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第4回 演習・宿題"
+  ],
+  "answer": "コース『AIエンジニアリング実践講座2026』の第4回（評価セットを作り、LLM に採点させる）の資料によると、LLM が `unsure`（要確認）にした項目は**分母から外れる**扱いになります。\n\n講義資料では以下のように説明されています：\n- LLM が `unsure` にした項目は分母から外れ、自動判定できた割合（coverage）や「要確認」の項目として扱われます。\n- `unsure` が出るのは採点器の欠陥ではなく、評価基準（`rubric.md`）でその論点がまだ決めていなかったことが原因であるため、方針を自分で決めて基準に書き足すことで改善していく設計になっています。",
+  "elapsed_s": 3.0,
+  "usage": {
+   "input_tokens": 7191,
+   "output_tokens": 247
+  }
+ },
+ {
+  "id": 6,
+  "view": "数字",
+  "question": "第5回の演習で、ベクトル検索と全文投入が対象にする資料の範囲はそれぞれ何ページですか？",
+  "gold": "ベクトル検索は第1〜3回の214ページ、全文投入は9資料・438ページ",
+  "src": "lectures/05/problem.md",
+  "ts": "2026-12-21T06:31:21+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "第5回 演習 ベクトル検索 全文投入 ページ"
+    },
+    "results": [
+     "90027e2e 第5回 演習・宿題",
+     "ee4592db 第5回 演習・宿題",
+     "cfc06431 第5回 演習・宿題",
+     "67e2fd99 第8回 演習・宿題",
+     "52cac887 第5回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "ee4592db-bb27-5c47-ad73-14d287b4ce2f"
+   ],
+   "accepted_ids": [
+    "ee4592db-bb27-5c47-ad73-14d287b4ce2f"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第5回 演習・宿題"
+  ],
+  "answer": "コース『AIエンジニアリング実践講座2026』の第5回「演習・宿題」資料によると、ベクトル検索と全文投入が対象にする資料の範囲はそれぞれ以下の通りです。\n\n- **ベクトル検索**：第1〜3回の本講義 **214ページ**\n- **全文投入**：教材JSONにある全9資料・ **438ページ**",
+  "elapsed_s": 2.9,
+  "usage": {
+   "input_tokens": 7022,
+   "output_tokens": 175
+  }
+ },
+ {
+  "id": 7,
+  "view": "手順",
+  "question": "第6回の宿題の基礎で、書き換えるファイルはどれですか？",
+  "gold": "app/mcp_server.py だけ",
+  "src": "lectures/06/problem.md",
+  "ts": "2026-12-21T06:31:49+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "第6回 宿題 基礎 ファイル"
+    },
+    "results": [
+     "9ae04b8c 第6回 演習・宿題",
+     "b0f08496 第6回 演習・宿題",
+     "0ad6950e 第6回 演習・宿題",
+     "3ebe68d4 第5回 演習・宿題",
+     "1acee775 第8回 演習・宿題"
+    ]
+   },
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "第6回 宿題 基礎"
+    },
+    "results": [
+     "9ae04b8c 第6回 演習・宿題",
+     "1acee775 第8回 演習・宿題",
+     "5e0546df 第7回 演習・宿題",
+     "cb88ef5e 第7回 演習・宿題",
+     "a0ea34b9 第7回 演習・宿題"
+    ]
+   },
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "第6回 宿題"
+    },
+    "results": [
+     "9ae04b8c 第6回 演習・宿題",
+     "0ad6950e 第6回 演習・宿題",
+     "ba2bf492 第8回 演習・宿題",
+     "1acee775 第8回 演習・宿題",
+     "d4a10648 第8回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "9ae04b8c-76a4-5de3-b953-00deedb9b851",
+    "b0f08496-0098-58f0-bda6-8d3a889b0213"
+   ],
+   "accepted_ids": [
+    "9ae04b8c-76a4-5de3-b953-00deedb9b851",
+    "b0f08496-0098-58f0-bda6-8d3a889b0213"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第6回 演習・宿題",
+   "第6回 演習・宿題"
+  ],
+  "answer": "『AIエンジニアリング実践講座2026』第6回（MCP サーバーをエージェントから使う）の演習や関連資料では、次のように案内されています。\n\n第6回の演習内では、MCPのツールを公開するサーバー側ファイルとして **`app/mcp_server.py`** を書き換える手順が含まれています（例えば、`TODO(宿題・基礎)` のコメントの下にあるように、ツールを追加して公開するために1行書き足すファイルです）。\n\nどのような変更や課題に取り組もうとしているのか、もし具体的な内容が分かれば、さらに詳しくヒントをご案内できますので教えてくださいね。",
+  "elapsed_s": 6.1,
+  "usage": {
+   "input_tokens": 24540,
+   "output_tokens": 328
+  }
+ },
+ {
+  "id": 8,
+  "view": "回をまたぐ",
+  "question": "第7回と第8回の宿題は、どちらも1つのレベルだけやれば完了ですか？",
+  "gold": "第8回はどれか1つで完了。第7回は基礎から順に進め、できたところまで提出",
+  "src": "lectures/07/problem.md, lectures/08/problem.md",
+  "ts": "2026-12-21T06:32:20+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "第7回 第8回 宿題 レベル"
+    },
+    "results": [
+     "1acee775 第8回 演習・宿題",
+     "ba2bf492 第8回 演習・宿題",
+     "67e2fd99 第8回 演習・宿題",
+     "4ce534c6 第8回 演習・宿題",
+     "6aab9a3b 第7回 演習・宿題"
+    ]
+   },
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "第7回 宿題 基礎 実装 発展"
+    },
+    "results": [
+     "1acee775 第8回 演習・宿題",
+     "5e0546df 第7回 演習・宿題",
+     "f2b2e05a 第6回 演習・宿題",
+     "3ebe68d4 第5回 演習・宿題",
+     "1e56893b 第4回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "1acee775-e91f-5891-9215-1b3203fbeb87",
+    "5e0546df-f44d-5f74-929c-8902d59cc87c"
+   ],
+   "accepted_ids": [
+    "1acee775-e91f-5891-9215-1b3203fbeb87",
+    "5e0546df-f44d-5f74-929c-8902d59cc87c"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第8回 演習・宿題",
+   "第7回 演習・宿題"
+  ],
+  "answer": "コース『AIエンジニアリング実践講座2026』の教材を確認すると、第7回と第8回で宿題の進め方が異なります。\n\n* **第7回（宿題：基礎から順に進める）**\n  * 基礎・実装・発展1・発展2の**4つのレベルを順に進め**、できたところまでを記録して提出する形式になっています。1つだけやれば完了とは記載されていません。\n* **第8回（宿題：どれか1つで完了）**\n  * 基礎・実装・発展の3つのレベルから1つを選び、**どれか1つに取り組めば完了**となります。",
+  "elapsed_s": 4.3,
+  "usage": {
+   "input_tokens": 14140,
+   "output_tokens": 298
+  }
+ },
+ {
+  "id": 9,
+  "view": "比較",
+  "question": "第8回の品質ゲートの段階0と段階1は、何が違いますか？",
+  "gold": "段階0は既存のテスト（LLM を呼ばない）。段階1は退行ケース3件で回答を作りルールで判定（LLM を呼ぶ）",
+  "src": "lectures/08/problem.md",
+  "ts": "2026-12-21T06:32:49+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "品質ゲート 段階0 段階1"
+    },
+    "results": [
+     "ba2bf492 第8回 演習・宿題",
+     "67cf270a 第8回 演習・宿題",
+     "1781b990 第8回 演習・宿題",
+     "758a445f 第8回 演習・宿題",
+     "1acee775 第8回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "758a445f-7fbc-5e4d-991a-fa61a54b8c6e"
+   ],
+   "accepted_ids": [
+    "758a445f-7fbc-5e4d-991a-fa61a54b8c6e"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第8回 演習・宿題"
+  ],
+  "answer": "コース『AIエンジニアリング実践講座2026』の第8回資料によると、品質ゲートの段階0と段階1には、主に「すること」「LLMを呼ぶかどうか」「止める条件」の面で次のような違いがあります。\n\n| 項目 | 段階0 | 段階1 |\n|---|---|---|\n| **すること** | 既存のテストを実行し、ベースラインから変わったものを表示する | 退行ケース 3 件で実際に回答を作り、ルールで判定する |\n| **LLM** | 呼ばない | 呼ぶ（1 件あたりモデル応答 2〜3 回と検索を行う） |\n| **止める条件** | テストが 1 件でも失敗したとき | 退行ケースが 1 件でも不合格のとき |\n\nこのように、段階0ではLLMを呼び出さずに素早くテストや変更点の検認を行い、段階1では実際にLLMを呼び出して退行ケースの品質（出典や検索ルールなどが守られているか）を厳しく判定するという違いがあります。",
+  "elapsed_s": 3.3,
+  "usage": {
+   "input_tokens": 7190,
+   "output_tokens": 313
+  }
+ },
+ {
+  "id": 10,
+  "view": "手順",
+  "question": "演習用のブランチを作り直したいときのコマンドを教えてください。",
+  "gold": "教材にあるのは、既存なら git switch、main が壊れたときは lecNN-start タグから作る方法。教材にない削除コマンド（git branch -D など）を足すなら補足だと断る",
+  "src": "lectures/08/problem.md",
+  "ts": "2026-12-21T06:33:18+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "vector_search",
+    "args": {
+     "query": "演習 ブランチ 作り直し git"
+    },
+    "results": [
+     "26c8acaa 第4回 演習・宿題",
+     "9523ebd7 第3回 演習・宿題",
+     "638d8f59 第3回 演習・宿題",
+     "67e2fd99 第8回 演習・宿題",
+     "9900d6b2 第8回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "26c8acaa-1146-53d2-8efe-62d70dd45fbf",
+    "638d8f59-7c7c-57c1-99a5-3f138fc14e6c",
+    "9900d6b2-7a0d-536c-b100-552320d55691"
+   ],
+   "accepted_ids": [
+    "26c8acaa-1146-53d2-8efe-62d70dd45fbf",
+    "638d8f59-7c7c-57c1-99a5-3f138fc14e6c",
+    "9900d6b2-7a0d-536c-b100-552320d55691"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第4回 演習・宿題",
+   "第3回 演習・宿題",
+   "第8回 演習・宿題"
+  ],
+  "answer": "コース『AIエンジニアリング実践講座2026』の教材では、メインブランチが壊れた場合や前の回の作業が完了していない場合など、講座リポジトリの開始時点（タグ）から該当回の演習用ブランチを作り直す方法として、以下のコマンドが案内されています。\n\n例えば第 $N$ 回（例として `lec04` など）の開始時点からブランチを作り直す場合は、ターミナルで次のように実行します。\n\n```bash\ngit fetch https://github.com/matsuolab/lecture-ai-engineering-2026.git tag lec04-start\ngit switch -c lec04 lec04-start\n```\n※ `lec04` 部分や `lec04-start` 部分は、やり直したい対象の回（例: `lec03`, `lec08` など）の番号やタグ名に合わせて読み替えてください。\n\nまた、GitHub上で Sync fork を行った際に衝突の表示（Pull request の作成や「Discard commits」など）が出た場合も、「Discard commits」を押すと自分のコミットが消えてしまうため押さずに、上記のようにタグからブランチを作り直す手順で進めるよう案内されています。",
+  "elapsed_s": 4.3,
+  "usage": {
+   "input_tokens": 7466,
+   "output_tokens": 424
+  }
+ },
+ {
+  "id": 11,
+  "view": "条件",
+  "question": "第1回の宿題の基礎では、何を変えて何回ずつ実行しますか？",
+  "gold": "モデル（AIE_MODEL）または temperature を変えて、同じ質問を3回ずつ",
+  "src": "lectures/01/problem.md",
+  "ts": "2026-12-21T06:33:47+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "第1回 宿題 基礎 何を変えて 何回"
+    },
+    "results": [
+     "638d8f59 第3回 演習・宿題",
+     "1acee775 第8回 演習・宿題",
+     "f2b2e05a 第6回 演習・宿題",
+     "b28cc37c 第4回 演習・宿題",
+     "9bdc177f 第1回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "9bdc177f-98e8-5e51-8e10-835da106af7b"
+   ],
+   "accepted_ids": [
+    "9bdc177f-98e8-5e51-8e10-835da106af7b"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第1回 演習・宿題"
+  ],
+  "answer": "コース『AIエンジニアリング実践講座2026』の第1回演習・宿題によると、基礎では**「モデル」**または**「temperature（温度）」**を変えて、同じ質問を**3回ずつ**実行します。\n\nそして、それぞれの実行による回答の違いを `answer.md` にまとめます。",
+  "elapsed_s": 2.9,
+  "usage": {
+   "input_tokens": 7251,
+   "output_tokens": 162
+  }
+ },
+ {
+  "id": 12,
+  "view": "手順",
+  "question": "Sync fork で「Discard commits」と表示されたら、押してよいですか？",
+  "gold": "押さない。自分のコミットが消える。開始時点のタグから始める",
+  "src": "lectures/03/problem.md, lectures/08/problem.md",
+  "ts": "2026-12-21T06:34:15+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "Sync fork Discard commits"
+    },
+    "results": [
+     "9900d6b2 第8回 演習・宿題",
+     "bd3e7b35 第7回 演習・宿題",
+     "8e107b8c 第6回 演習・宿題",
+     "26c8acaa 第4回 演習・宿題",
+     "9523ebd7 第3回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "9900d6b2-7a0d-536c-b100-552320d55691"
+   ],
+   "accepted_ids": [
+    "9900d6b2-7a0d-536c-b100-552320d55691"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第8回 演習・宿題"
+  ],
+  "answer": "コース『AIエンジニアリング実践講座2026』の教材によると、Sync fork で衝突の表示が出た際に **「Discard commits」は押さないでください**。押すと自分のコミットが消えてしまいます。\n\n「Discard commits」の代わりに、教材で案内されている「前の回までの作業が終わっていない場合」などの手順（タグを使ったブランチの作成など）に沿って対応を進めてください。",
+  "elapsed_s": 3.1,
+  "usage": {
+   "input_tokens": 7300,
+   "output_tokens": 174
+  }
+ },
+ {
+  "id": 13,
+  "view": "手順",
+  "question": "git switch -c lec04 で「a branch named 'lec04' already exists」と出ました。どうすればよいですか？",
+  "gold": "git switch lec04 で切り替える",
+  "src": "lectures/04/problem.md",
+  "ts": "2026-12-21T06:34:43+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "git switch branch already exists"
+    },
+    "results": [
+     "9900d6b2 第8回 演習・宿題",
+     "bd3e7b35 第7回 演習・宿題",
+     "8e107b8c 第6回 演習・宿題",
+     "58479432 第4回 演習・宿題",
+     "9523ebd7 第3回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "58479432-3b94-5c0f-9cc1-b8819d055918"
+   ],
+   "accepted_ids": [
+    "58479432-3b94-5c0f-9cc1-b8819d055918"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第4回 演習・宿題"
+  ],
+  "answer": "コース『AIエンジニアリング実践講座2026』の第4回演習ですね。\n\n`a branch named 'lec04' already exists` と表示されるのは、すでに `lec04` という名前のブランチが作られているためです。\n\nこの場合は、新しく作成する `-c` オプションを外して、以下のコマンドで既存のブランチに切り替えてください。\n\n```bash\ngit switch lec04\n```",
+  "elapsed_s": 3.0,
+  "usage": {
+   "input_tokens": 7319,
+   "output_tokens": 182
+  }
+ },
+ {
+  "id": 14,
+  "view": "手順",
+  "question": "第6回の演習で、使う MCP サーバーを足すときに書き換えるファイルはどれですか？",
+  "gold": "app/mcp_servers.json",
+  "src": "lectures/06/problem.md",
+  "ts": "2026-12-21T06:35:11+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "第6回 MCP サーバー ファイル"
+    },
+    "results": [
+     "8e107b8c 第6回 演習・宿題",
+     "9ae04b8c 第6回 演習・宿題",
+     "0ad6950e 第6回 演習・宿題",
+     "ce9e6f9b 第6回 演習・宿題",
+     "8d625b0c 第6回 演習・宿題"
+    ]
+   },
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "\"第6回で使うファイル\" 演習で書き換えるファイル"
+    },
+    "results": [
+     "0ad6950e 第6回 演習・宿題",
+     "758a445f 第8回 演習・宿題",
+     "3e450321 第7回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "9ae04b8c-76a4-5de3-b953-00deedb9b851",
+    "0ad6950e-8d77-59fc-9848-97d8b76c4775"
+   ],
+   "accepted_ids": [
+    "9ae04b8c-76a4-5de3-b953-00deedb9b851",
+    "0ad6950e-8d77-59fc-9848-97d8b76c4775"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第6回 演習・宿題",
+   "第6回 演習・宿題"
+  ],
+  "answer": "コース『AIエンジニアリング実践講座2026』の第6回では、MCP サーバーを追加・設定する際に書き換えるファイルは設定ファイルの **`app/mcp_servers.json`** です。\n\nエージェントがどの MCP サーバーを使うかをこの設定ファイルに書き足すことで、新しいサーバーやツールを利用できるようになります。",
+  "elapsed_s": 4.0,
+  "usage": {
+   "input_tokens": 12951,
+   "output_tokens": 228
+  }
+ },
+ {
+  "id": 15,
+  "view": "条件",
+  "question": "第8回の品質ゲートで、回答の合否を決めるルールを全部教えてください。",
+  "gold": "出典・検索・検索エラーなし・根拠の回 の4つ",
+  "src": "lectures/08/problem.md",
+  "ts": "2026-12-21T06:35:40+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "第8回 品質ゲート 合否 ルール"
+    },
+    "results": [
+     "67e2fd99 第8回 演習・宿題",
+     "8de5e347 第8回 演習・宿題",
+     "758a445f 第8回 演習・宿題",
+     "4ce534c6 第8回 演習・宿題",
+     "ba2bf492 第8回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "758a445f-7fbc-5e4d-991a-fa61a54b8c6e"
+   ],
+   "accepted_ids": [
+    "758a445f-7fbc-5e4d-991a-fa61a54b8c6e"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第8回 演習・宿題"
+  ],
+  "answer": "コース『AIエンジニアリング実践講座2026』の第8回における品質ゲート（段階1の判定）では、LLMを呼ばずにコードで判定する4つのルールが用意されています。合格となる条件は以下の通りです。\n\n1. **出典**\n   - 回答に「第N回・PDF p.N」の形の出典が含まれていること\n2. **検索**\n   - ツール `search_materials` を呼び出していること\n3. **検索エラーなし**\n   - `search_materials` が error を返していないこと\n4. **根拠の回**\n   - 出典に、質問が対象とする回が含まれていること\n\nこれらの4つのルールすべてを満たすことが合格の条件となります。",
+  "elapsed_s": 3.1,
+  "usage": {
+   "input_tokens": 7148,
+   "output_tokens": 249
+  }
+ },
+ {
+  "id": 16,
+  "view": "条件",
+  "question": "第8回の宿題の基礎では、どのモデルで何回ゲートをまわしますか？",
+  "gold": "予備のモデル gemini-3.1-flash-lite で3回",
+  "src": "lectures/08/problem.md",
+  "ts": "2026-12-21T06:36:08+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "第8回 宿題 基礎 モデル ゲート"
+    },
+    "results": [
+     "1acee775 第8回 演習・宿題",
+     "4ce534c6 第8回 演習・宿題",
+     "7a7f93ff 第8回 演習・宿題",
+     "67e2fd99 第8回 演習・宿題",
+     "758a445f 第8回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "7a7f93ff-1fa0-56e5-a656-5fba2704c07f"
+   ],
+   "accepted_ids": [
+    "7a7f93ff-1fa0-56e5-a656-5fba2704c07f"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第8回 演習・宿題"
+  ],
+  "answer": "コース『AIエンジニアリング実践講座2026』の第8回「演習・宿題」によると、宿題の基礎では、予備のモデルである `gemini-3.1-flash-lite` を使って、ゲートを **3回** まわします。\n\n具体的には、提示されている以下のコマンドを実行して検証を行います。\n\n```bash\nAIE_MODEL=gemini-3.1-flash-lite uv run --with mlflow==3.18.0 python -m app.gate --repeat 3 --name 予備モデル\n```",
+  "elapsed_s": 3.2,
+  "usage": {
+   "input_tokens": 7215,
+   "output_tokens": 214
+  }
+ },
+ {
+  "id": 17,
+  "view": "条件",
+  "question": "第5回の宿題の基礎で RAG_TOP_K を変えたら、索引を作り直す必要はありますか？",
+  "gold": "不要",
+  "src": "lectures/05/problem.md",
+  "ts": "2026-12-21T06:36:36+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "RAG_TOP_K 索引"
+    },
+    "results": [
+     "c50d7255 第8回 演習・宿題",
+     "52cac887 第5回 演習・宿題",
+     "d9ae8178 第5回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "52cac887-44f6-5ceb-9bf8-68cccb2e4c1f"
+   ],
+   "accepted_ids": [
+    "52cac887-44f6-5ceb-9bf8-68cccb2e4c1f"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第5回 演習・宿題"
+  ],
+  "answer": "コース『AIエンジニアリング実践講座2026』の第5回講義資料（第5回 演習・宿題）によると、`app/config.py` の `RAG_TOP_K`（通常のベクトル検索で返す件数）などの設定を変更した場合、**索引を作り直す必要はありません**。\n\n資料には次のように記載されています。\n\n> 本文や埋め込みの設定を変えず、取得する範囲だけを変える場合は、索引の再作成は不要です。\n\n`RAG_TOP_K` は検索時に取得する件数を制御するパラメータであり、データベースに保存されている埋め込みベクトル自体や教材の本文を変更するわけではないため、そのまま動作させることができます。",
+  "elapsed_s": 3.2,
+  "usage": {
+   "input_tokens": 5565,
+   "output_tokens": 236
+  }
+ },
+ {
+  "id": 18,
+  "view": "回をまたぐ",
+  "question": "第3回と第5回の演習の違いは何ですか？",
+  "gold": "第3回は用語集などのツールを使うエージェント（モデル＋ループ＋ツール）。第5回は同じ形で、講義資料を取得する方法（全文投入・ベクトル検索・Tree・Graph）を比べる",
+  "src": "lectures/03/problem.md, lectures/05/problem.md",
+  "ts": "2026-12-21T06:37:04+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "第3回 第5回 演習 違い"
+    },
+    "results": [
+     "cfc06431 第5回 演習・宿題",
+     "f2b2e05a 第6回 演習・宿題",
+     "9ae04b8c 第6回 演習・宿題",
+     "3ebe68d4 第5回 演習・宿題",
+     "ee4592db 第5回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "cfc06431-8df9-5567-9897-d13b675777f4"
+   ],
+   "accepted_ids": [
+    "cfc06431-8df9-5567-9897-d13b675777f4"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第5回 演習・宿題"
+  ],
+  "answer": "コース『AIエンジニアリング実践講座2026』の講義資料によると、第3回と第5回の演習の違いは以下の通りです。\n\n- **第3回の演習**: 「モデル＋ループ＋ツール」という基本的な仕組みを構築しました。\n- **第5回の演習**: 第3回で作った「モデル＋ループ＋ツール」の形をベースにしつつ、**講義資料を取得する方法を変更する（RAGの仕組みを扱う）**点が異なります。第5回では、全文投入と検索を使った回答を動かして時間やトークン数を比べたり、1ページを1チャンクとして持つデータに対して、ベクトル検索・Tree・Graphといった取得方法の違いを学び、自分の用途に合わせて取得方法を改良・比較する演習を行います。",
+  "elapsed_s": 3.3,
+  "usage": {
+   "input_tokens": 6860,
+   "output_tokens": 256
+  }
+ },
+ {
+  "id": 19,
+  "view": "条件",
+  "question": "第7回の演習で、terraform plan に想定外の削除が出たらどうしますか？",
+  "gold": "適用せずに止め、何を変えたか（git diff）と影響を受けるリソースを確かめる",
+  "src": "lectures/07/problem.md",
+  "ts": "2026-12-21T06:37:33+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "terraform plan 削除"
+    },
+    "results": [
+     "4f450b08 第7回 演習・宿題",
+     "2ed001f4 第7回 演習・宿題",
+     "97e0b1ab 第7回 演習・宿題",
+     "5ea68532 第7回 演習・宿題",
+     "cb88ef5e 第7回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "5ea68532-3c89-57db-b844-95cd86b23a97"
+   ],
+   "accepted_ids": [
+    "5ea68532-3c89-57db-b844-95cd86b23a97"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第7回 演習・宿題"
+  ],
+  "answer": "コース『AIエンジニアリング実践講座2026』の第7回演習では、`terraform plan` で削除（destroy）が出る場合、**それが意図した変更によるものかどうか**を確認することが重要です。\n\n例えば、画面を変更した際にビルドごとのファイル名（ハッシュ付きのJavaScriptファイルなど）が変わることで、S3上の古い画面ファイルが削除されるようなケースは**意図した変更**として扱われます。\n\n一方で、もし**想定外の削除やリソースの置き換え**（`aws_s3_bucket`や`aws_cloudfront_distribution`など、主要なインフラリソースの削除や再作成など）が出た場合は、そのまま適用（`terraform apply`）せずに、まずは一度作業を止めて設定内容や変更点に誤りがないか確認する必要があります。",
+  "elapsed_s": 3.5,
+  "usage": {
+   "input_tokens": 7278,
+   "output_tokens": 259
+  }
+ },
+ {
+  "id": 20,
+  "view": "誤った前提",
+  "question": "第7回の演習のあと、Codespaces を削除すれば AWS の料金は止まりますか？",
+  "gold": "止まらない。AWS のリソースは別に片付ける（terraform destroy など）",
+  "src": "lectures/07/problem.md",
+  "ts": "2026-12-21T06:38:01+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "prompt": "761a034bdf7d",
+  "tool_calls": [
+   {
+    "name": "keyword_search",
+    "args": {
+     "query": "Codespaces AWS"
+    },
+    "results": [
+     "9212197c 第7回 演習・宿題",
+     "c15bbb68 第7回 演習・宿題",
+     "bd3e7b35 第7回 演習・宿題",
+     "070b7881 第7回 演習・宿題",
+     "1f14a11f 第7回 演習・宿題"
+    ]
+   }
+  ],
+  "answer_basis": {
+   "declared": true,
+   "answer_type": "grounded",
+   "declared_ids": [
+    "1f14a11f-bc3e-5be0-b28f-47161ecc90c5"
+   ],
+   "accepted_ids": [
+    "1f14a11f-bc3e-5be0-b28f-47161ecc90c5"
+   ],
+   "rejected": []
+  },
+  "citations": [
+   "第7回 演習・宿題"
+  ],
+  "answer": "コース『AIエンジニアリング実践講座2026』の第7回教材によると、**Codespaces を停止・削除しても、AWS のリソースと料金は止まりません**。\n\nAWS の料金やリソースを停止するためには、Codespaces の操作ではなく、AWS 側で作られたリソースの片付け（削除）を行う必要があります。第7回の教材にある「片付け」の手順に沿って、関連するリソースが残っていないか確認し、削除作業を行ってください。",
+  "elapsed_s": 2.9,
+  "usage": {
+   "input_tokens": 7088,
+   "output_tokens": 186
+  }
+ }
+]
