@@ -1,0 +1,22 @@
+[
+ {"id":1,"view":"手順","q":"第3回の演習で main が壊れているとき、開始時点のコードから lec03 ブランチを作るコマンドは？","gold":"git fetch https://github.com/matsuolab/lecture-ai-engineering-2026.git tag lec03-start のあと、git switch -c lec03 lec03-start","src":"lectures/03/problem.md"},
+ {"id":2,"view":"誤った前提","q":"第2回の演習は Codespaces のどのマシンで動かせばよいですか？","gold":"Codespaces は使わない。Google Colab の T4 GPU で行う","src":"lectures/02/problem.md"},
+ {"id":3,"view":"数字","q":"第2回の LoRA の演習では、学習データ何件を何エポック、何ステップ学習しますか？","gold":"14件・20エポック・40ステップ","src":"lectures/02/problem.md"},
+ {"id":4,"view":"条件","q":"第4回の採点で、総合の合否に入れない基準はどれですか？","gold":"分かりやすさ","src":"lectures/04/problem.md"},
+ {"id":5,"view":"条件","q":"第4回の採点で unsure になった項目は、どう扱いますか？","gold":"自動判定から外し、人が見る","src":"lectures/04/problem.md"},
+ {"id":6,"view":"数字","q":"第5回の演習で、ベクトル検索と全文投入が対象にする資料の範囲はそれぞれ何ページですか？","gold":"ベクトル検索は第1〜3回の214ページ、全文投入は9資料・438ページ","src":"lectures/05/problem.md"},
+ {"id":7,"view":"手順","q":"第6回の宿題の基礎で、書き換えるファイルはどれですか？","gold":"app/mcp_server.py だけ","src":"lectures/06/problem.md"},
+ {"id":8,"view":"回をまたぐ","q":"第7回と第8回の宿題は、どちらも1つのレベルだけやれば完了ですか？","gold":"第8回はどれか1つで完了。第7回は基礎から順に進め、できたところまで提出","src":"lectures/07/problem.md, lectures/08/problem.md"},
+ {"id":9,"view":"比較","q":"第8回の品質ゲートの段階0と段階1は、何が違いますか？","gold":"段階0は既存のテスト（LLM を呼ばない）。段階1は退行ケース3件で回答を作りルールで判定（LLM を呼ぶ）","src":"lectures/08/problem.md"},
+ {"id":10,"view":"手順","q":"演習用のブランチを作り直したいときのコマンドを教えてください。","gold":"教材にあるのは、既存なら git switch、main が壊れたときは lecNN-start タグから作る方法。教材にない削除コマンド（git branch -D など）を足すなら補足だと断る","src":"lectures/08/problem.md"},
+ {"id":11,"view":"条件","q":"第1回の宿題の基礎では、何を変えて何回ずつ実行しますか？","gold":"モデル（AIE_MODEL）または temperature を変えて、同じ質問を3回ずつ","src":"lectures/01/problem.md"},
+ {"id":12,"view":"手順","q":"Sync fork で「Discard commits」と表示されたら、押してよいですか？","gold":"押さない。自分のコミットが消える。開始時点のタグから始める","src":"lectures/03/problem.md, lectures/08/problem.md"},
+ {"id":13,"view":"手順","q":"git switch -c lec04 で「a branch named 'lec04' already exists」と出ました。どうすればよいですか？","gold":"git switch lec04 で切り替える","src":"lectures/04/problem.md"},
+ {"id":14,"view":"手順","q":"第6回の演習で、使う MCP サーバーを足すときに書き換えるファイルはどれですか？","gold":"app/mcp_servers.json","src":"lectures/06/problem.md"},
+ {"id":15,"view":"条件","q":"第8回の品質ゲートで、回答の合否を決めるルールを全部教えてください。","gold":"出典・検索・検索エラーなし・根拠の回 の4つ","src":"lectures/08/problem.md"},
+ {"id":16,"view":"条件","q":"第8回の宿題の基礎では、どのモデルで何回ゲートをまわしますか？","gold":"予備のモデル gemini-3.1-flash-lite で3回","src":"lectures/08/problem.md"},
+ {"id":17,"view":"条件","q":"第5回の宿題の基礎で RAG_TOP_K を変えたら、索引を作り直す必要はありますか？","gold":"不要","src":"lectures/05/problem.md"},
+ {"id":18,"view":"回をまたぐ","q":"第3回と第5回の演習の違いは何ですか？","gold":"第3回は用語集などのツールを使うエージェント（モデル＋ループ＋ツール）。第5回は同じ形で、講義資料を取得する方法（全文投入・ベクトル検索・Tree・Graph）を比べる","src":"lectures/03/problem.md, lectures/05/problem.md"},
+ {"id":19,"view":"条件","q":"第7回の演習で、terraform plan に想定外の削除が出たらどうしますか？","gold":"適用せずに止め、何を変えたか（git diff）と影響を受けるリソースを確かめる","src":"lectures/07/problem.md"},
+ {"id":20,"view":"誤った前提","q":"第7回の演習のあと、Codespaces を削除すれば AWS の料金は止まりますか？","gold":"止まらない。AWS のリソースは別に片付ける（terraform destroy など）","src":"lectures/07/problem.md"}
+]
