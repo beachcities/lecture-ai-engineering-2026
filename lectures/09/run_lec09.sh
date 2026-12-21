@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 第9回 宿題。使い方（どのフォルダにいてもよい）:
 #   bash lectures/09/run_lec09.sh              20問を送る（止まったら同じコマンドで続きから）
-#   bash lectures/09/run_lec09.sh after 3 7    1文足したシステムプロンプトで、問3と問7を送り直す
+#   bash lectures/09/run_lec09.sh compare 18 8 検索件数5件と8件で、問18と問8を送り直して比べる
 set -u
 cd "$(dirname "$0")/../.." || exit 1
 export OPEN_QURI_DIR="${OPEN_QURI_DIR:-$HOME/open-quri}" UV_LINK_MODE=copy
@@ -22,7 +22,7 @@ if [ ! -f "$DATA/index.sqlite" ]; then
     uv run --no-sync python "$OLDPWD/lectures/09/build_index_lec09.py") || stop "教材の索引を作れません"
 fi
 
-echo "[2/3] 質問を送ります（20問で10〜20分の見込み）"
+echo "[2/3] 質問を送ります（before は10〜20分、compare は5〜10分の見込み）"
 python3 lectures/09/run_lec09.py "${@:-before}" || stop "質問の送信"
 
 echo "[3/3] 記録を push します"

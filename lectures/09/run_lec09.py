@@ -1,7 +1,7 @@
 """第9回 宿題：open-quri に質問を送り、トレースを集める（標準ライブラリだけで動く）
 
   python3 lectures/09/run_lec09.py before          20問を送る（途中で止まっても、同じコマンドで続きから）
-  python3 lectures/09/run_lec09.py after 3 7       システムプロンプトに1文足し、問3と問7だけを送り直す
+  python3 lectures/09/run_lec09.py compare 18 8    問18と問8を、検索件数5件であと2回、8件で3回ずつ送る
 
 教材の本文（チャンクの抜き出し）は公開リポジトリに出さない。リポジトリに残すのは、
 検索の言葉・返った資料名・回答・根拠の記録・秒数・トークン数だけ。
@@ -20,16 +20,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OQ = Path(os.environ.get("OPEN_QURI_DIR", Path.home() / "open-quri"))
 API = OQ / "apps/demo-api"
-ENGINE = OQ / "packages/chat-core/src/quri_chat_core/infrastructure/pydantic_ai_engine.py"
+RETRIEVER = API / "src/infrastructure/retrieval/sqlite_retriever.py"
+TOP_K = "top_k: int = 5"
 APP = os.environ.get("QURI_APP", "src.main:create_app")
 WAIT = float(os.environ.get("LEC09_WAIT", "25"))
 RETRY_WAIT = float(os.environ.get("LEC09_RETRY_WAIT", "65"))
 BASE = "http://127.0.0.1:8001"
-OLD = "the material-grounded part from the general-knowledge supplement."
-ADD = (
-    " Even when the materials support most of the answer, label any step, command, or recommendation"
-    " that does not appear in the retrieved materials as a general-knowledge supplement."
-)
 
 
 def get(path):
@@ -114,36 +110,29 @@ def write_md(path, title, rows):
     path.write_text("\n".join(out), encoding="utf-8")
 
 
-def main():
-    phase = sys.argv[1] if len(sys.argv) > 1 else "before"
-    if phase not in ("before", "after"):
-        sys.exit("before か after を付けてください")
-    questions = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))
-    if phase == "after":
-        ids = [int(x) for x in sys.argv[2:]]
-        questions = [q for q in questions if q["id"] in ids]
-        if not questions:
-            sys.exit("送り直す問の番号を付けてください")
+def run(phase, questions, rounds, new_k=None):
+    """questions を rounds 回ずつ送る。new_k を渡すと、検索で返す件数だけを変えて送る"""
     trace = API / "data" / f"traces_{phase}.jsonl"
     trace.parent.mkdir(exist_ok=True)
     logs = HERE / "logs"
     logs.mkdir(exist_ok=True)
-
-    original = ENGINE.read_text(encoding="utf-8")
-    if original.count(OLD) != 1 or ADD in original:
-        sys.exit("システムプロンプトが配布時の状態ではありません")
-    failed = []
+    original = RETRIEVER.read_text(encoding="utf-8")
+    if original.count(TOP_K) != 2:
+        sys.exit("検索件数の設定が配布時の状態ではありません")
+    todo = [q for _ in range(rounds) for q in questions]
+    seen, failed = {}, []
     with open(API / "data" / f"server_{phase}.log", "a", encoding="utf-8") as log:
         server = None
         try:
-            if phase == "after":
-                ENGINE.write_text(original.replace(OLD, OLD + ADD), encoding="utf-8")
+            if new_k:
+                RETRIEVER.write_text(original.replace(TOP_K, f"top_k: int = {new_k}"), encoding="utf-8")
             server = start_server(trace, log)
             courses = get("/v1/users/me/courses")
             scope = {"type": "course", "course_slug": courses[0]["slug"]} if len(courses) == 1 else None
-            for n, q in enumerate(questions, 1):
-                if any(t["question"] == q["q"] for t in load(trace)):
-                    print(f'  {n}/{len(questions)} 問{q["id"]} 済み', flush=True)
+            for n, q in enumerate(todo, 1):
+                seen[q["id"]] = seen.get(q["id"], 0) + 1
+                if sum(t["question"] == q["q"] for t in load(trace)) >= seen[q["id"]]:
+                    print(f'  {n}/{len(todo)} 問{q["id"]} 済み', flush=True)
                     continue
                 for attempt in range(4):
                     size = len(load(trace))
@@ -153,28 +142,40 @@ def main():
                         print(f"    通信エラー: {e}", flush=True)
                     if len(load(trace)) > size:
                         t = load(trace)[-1]
-                        print(f'  {n}/{len(questions)} 問{q["id"]} 回答あり（{t["elapsed_s"]}秒）', flush=True)
+                        print(f'  {n}/{len(todo)} 問{q["id"]} 回答あり（{t["elapsed_s"]}秒）', flush=True)
                         break
                     if attempt < 3:
-                        print(f'  {n}/{len(questions)} 問{q["id"]} 混雑か上限のため {RETRY_WAIT:.0f} 秒待って送り直します', flush=True)
+                        print(f'  {n}/{len(todo)} 問{q["id"]} 混雑か上限のため {RETRY_WAIT:.0f} 秒待って送り直します', flush=True)
                         time.sleep(RETRY_WAIT)
                 else:
                     failed.append(q["id"])
-                if n < len(questions):
-                    time.sleep(WAIT)
+                time.sleep(WAIT)
         finally:
             if server:
                 stop_server(server)
-            if phase == "after":
-                ENGINE.write_text(original, encoding="utf-8")
-            done = {t["question"]: t for t in load(trace)}
-            rows = [public(q, done[q["q"]]) for q in questions if q["q"] in done]
+            RETRIEVER.write_text(original, encoding="utf-8")
+            rows = [public(q, t) for q in questions for t in load(trace) if t["question"] == q["q"]]
             (logs / f"{phase}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
-            write_md(logs / f"{phase}.md", f"第9回 {phase}（{len(rows)}問）", rows)
+            write_md(logs / f"{phase}.md", f"第9回 {phase}（{len(rows)}件）", rows)
     errors = (API / "data" / f"server_{phase}.log").read_text(encoding="utf-8").count("vector_search 例外")
     if errors:
         print(f"  注意：意味の検索が {errors} 回エラーになりました（その質問はキーワード検索だけで答えています）")
-    print(f"  回答が取れた質問: {len(rows)}/{len(questions)}" + (f"　取れなかった問: {failed}" if failed else ""))
+    print(f"  回答が取れた数: {len(rows)}/{len(todo)}" + (f"　取れなかった問: {failed}" if failed else ""))
+
+
+def main():
+    questions = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))
+    args = sys.argv[1:] or ["before"]
+    if args == ["before"]:
+        run("before", questions, 1)
+    elif args[0] == "compare" and len(args) > 1:
+        picked = [q for i in map(int, args[1:]) for q in questions if q["id"] == i]
+        print("  変更前（5件）で、あと2回ずつ", flush=True)
+        run("compare_top5", picked, 2)
+        print("  変更後（8件）で、3回ずつ", flush=True)
+        run("compare_top8", picked, 3, new_k=8)
+    else:
+        sys.exit("before か、compare に問の番号を付けてください")
 
 
 main()
